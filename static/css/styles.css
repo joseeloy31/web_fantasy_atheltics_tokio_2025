@@ -354,7 +354,167 @@ body {
     height: auto;
 }
 
-/* 12. More Games Tab */
+/* 12. My Team Tab */
+/* Toggle container */
+.myteam__toggle {
+    display: flex;
+    justify-content: center;
+    margin: 16px auto 24px auto;
+    gap: 0;
+}
+
+/* Left toggle button */
+.myteam__toggle-btn-left {
+    text-align: center;
+    border: 1px solid #6a0dad;
+    border-radius: 8px 0 0 8px;
+    padding: 6px 0;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: inherit;
+    color: #bfa6d4;              /* inactive text */
+    background-color: #e9e0f2;   /* inactive bg */
+    width: 50%;
+}
+
+/* Right toggle button */
+.myteam__toggle-btn-right {
+    text-align: center;
+    border: 1px solid #6a0dad;
+    border-radius: 0 8px 8px 0;
+    padding: 6px 0;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: inherit;
+    color: #bfa6d4;
+    background-color: #e9e0f2;
+    width: 50%;
+}
+
+/* Active state */
+.myteam__toggle-btn-left.active,
+.myteam__toggle-btn-right.active {
+    background-color: #6a0dad;
+    color: #fff;
+}
+
+/* MyTeam fieldset */
+.myteam {
+    border: 1px solid #00ffae;
+    border-radius: 8px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding-top: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.myteam__legend {
+    display: inline-block;
+    padding: 0 12px;
+    font-weight: 600;
+    border-radius: 4px 4px 0 0;
+    background-color: #fff;
+    color: #6a0dad;
+    line-height: 1.2;
+    position: absolute;
+    top: -10px;
+    left: 12px;
+}
+
+/* Total */
+.myteam__total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    height: 24px;
+    font-weight: 600;
+    color: #6a0dad;
+    padding: 0 4px;
+    box-sizing: border-box;
+}
+
+.myteam__total-label {
+    margin-right: 8px;
+}
+
+.myteam__total-price {
+    display: inline-block;
+    width: 40px;
+    text-align: right;
+}
+
+/* Select container */
+.myteam__selectors {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+}
+
+/* Select */
+.myteam__select {
+    width: 100%;
+    font-weight: 500;
+    color: #000;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    box-sizing: border-box;
+    background: #f9f9f9 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%236a0dad' d='M7 10l5 5 5-5z'/></svg>") 
+        no-repeat right 4px center;
+    padding: 6px 28px 6px 8px;
+}
+
+/* Hover effect */
+.myteam__select:hover {
+    border-color: #6a0dad;
+    box-shadow: 0 0 6px rgba(106, 13, 173, 0.4);
+}
+
+/* Floating buttons container */
+.myteam__actions {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1000;
+}
+
+/* Individual button style */
+.myteam__action-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #6a0dad;  /* Morado */
+    color: #ffffffde;            /* Blanco suave/legible */
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.myteam__action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* 13. More Games Tab */
 .competitions {
     display: grid;
     grid-template-columns: repeat(3, 300px);
@@ -395,7 +555,7 @@ body {
     color: #003c3c;
 }
 
-/* 12. Responsive styles */
+/* 14. Responsive styles */
 /* Mobile (up to 767px) */
 @media (max-width: 767px) {
     .header {
@@ -447,7 +607,6 @@ body {
     .tabs {
         padding: 16px 16px 0 12px;
     }
-    /* Aquí se modifica la lista de pestañas para ajustar el gap */
     .tabs__list {
         gap: 2%;
     }
@@ -456,6 +615,54 @@ body {
         padding: 0 6px;
         line-height: 1.4;
         white-space: normal;
+    }
+    .myteam__toggle-btn-left,
+    .myteam__toggle-btn-right {
+        width: 150px;
+        font-size: 12px;
+        padding: 4px 0;
+    }
+    .myteam {
+        padding: 16px;
+        width: 300px;          /* ancho fijo */
+        margin: 16px auto;     /* centrado */
+        box-sizing: border-box;
+    }
+    .myteam__legend {
+        font-size: 14px;
+    }
+    .myteam__total {
+        height: 22px;
+        padding: 0 6px;
+    }
+    .myteam__total-label {
+        font-size: 13px;
+    }    
+    .myteam__total-price {
+        width: 24px;
+        font-size: 13px;
+    }
+    .myteam__selectors {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .myteam__select {
+        font-size: 12px;
+        padding: 4px 30px 4px 8px;
+        background-size: 24px;
+        background-position: right 4px center;
+        height: 24px;
+    }
+    .myteam__action-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+    .myteam__actions {
+        bottom: 16px;
+        right: 16px;
+        gap: 8px;
     }
     .competitions {
         display: flex;
@@ -520,6 +727,49 @@ body {
         font-size: 13px;
         padding: 0 14px;
     }
+    .myteam__toggle-btn-left,
+    .myteam__toggle-btn-right {
+        font-size: 13px;
+        padding: 5px 10px;
+        max-width: 250px;
+    }
+    .myteam__toggle-btn-left,
+    .myteam__toggle-btn-right {
+        width: 250px;
+        font-size: 13px;
+        padding: 5px 0;
+    }
+    .myteam {
+        padding: 20px;
+        max-width: 500px;      /* ancho fijo o máximo */
+        margin: 20px auto;
+    }
+    .myteam__legend {
+        font-size: 16px;
+    }
+    .myteam__total {
+        height: 26px;
+        padding: 0 10px;
+    }
+    .myteam__total-label {
+        font-size: 15px;
+    }
+    .myteam__total-price {
+        width: 32px;
+        font-size: 15px;
+    }
+    .myteam__selectors {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .myteam__select {
+        font-size: 12px;
+        padding: 5px 32px 5px 9px;
+        background-size: 28px;
+        background-position: right 4px center;
+        height: 28px;
+    }
     .competitions {
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         gap: 24px;
@@ -573,4 +823,43 @@ body {
         font-size: 15px;
         padding: 0 18px;
     }
+    .myteam__toggle-btn-left,
+    .myteam__toggle-btn-right {
+        width: 300px;
+        font-size: 14px;
+        padding: 6px 0;
+    }
+    .myteam {
+        padding: 24px;
+        max-width: 600px;
+        margin: 24px auto;
+    }
+    .myteam__legend {
+        font-size: 18px;
+    }
+    .myteam__total {
+        height: 26px;
+        padding: 0 10px;
+    }
+
+    .myteam__total-label {
+        font-size: 15px;
+    }
+
+    .myteam__total-price {
+        width: 32px;
+        font-size: 15px;
+    }
+    .myteam__selectors {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .myteam__select {
+        font-size: 13px;
+        padding: 6px 36px 6px 10px;
+        background-size: 32px;
+        background-position: right 4px center;
+        height: 32px;
+    }    
 }

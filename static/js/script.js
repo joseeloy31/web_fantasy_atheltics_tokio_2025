@@ -47,7 +47,7 @@ const fat_user = [
 const data = {
     "competition_groups": [
         {
-            "group_name": "Diamond League 2025",
+            "group_name": "WC Tokio 2025",
             "start_date": "20250426 00:00:00",
             "end_date": "20250828 23:59:59",
             "next_event_date": "20250426 00:00:00",
@@ -205,33 +205,133 @@ const data = {
     ]
 };
 
-document.addEventListener('DOMContentLoaded', function() {
-
+const athletes = [
+    // 💰 20
+    { price: 20, athlete: "Kishane THOMPSON", event: "Men’s 100m" },
+    { price: 20, athlete: "Niels LAROS", event: "Men’s 1500m" },
+    { price: 20, athlete: "Jakob INGEBRIGTSEN", event: "Men’s 5000m" },
+    { price: 20, athlete: "Noah LYLES", event: "Men’s 200m" },
+  
+    // 💰 18
+    { price: 18, athlete: "Emmanuel WANYONYI", event: "Men’s 800m" },
+    { price: 18, athlete: "Karsten WARHOLM", event: "Men’s 400m Hurdles" },
+    { price: 18, athlete: "Andy DÍAZ HERNÁNDEZ", event: "Men’s Triple Jump" },
+    { price: 18, athlete: "Armand DUPLANTIS", event: "Men’s Pole Vault" },
+  
+    // 💰 16
+    { price: 16, athlete: "Azeddine HABZ", event: "Men’s 1500m" },
+    { price: 16, athlete: "Marco AROP", event: "Men’s 800m" },
+    { price: 16, athlete: "Julian WEBER", event: "Men’s Javelin Throw" },
+    { price: 16, athlete: "Kenneth BEDNAREK", event: "Men’s 200m" },
+    { price: 16, athlete: "Cordell TINCH", event: "Men’s 110m Hurdles" },
+    { price: 16, athlete: "Just KWAOU-MATHEY", event: "Men’s 110m Hurdles" },
+  
+    // 💰 14
+    { price: 14, athlete: "Oblique SEVILLE", event: "Men’s 100m" },
+    { price: 14, athlete: "Letsile TEBOGO", event: "Men’s 200m" },
+    { price: 14, athlete: "Phanuel Kipkosgei KOECH", event: "Men’s 1500m" },
+  
+    // 💰 10
+    { price: 10, athlete: "Courtney LINDSEY", event: "Men’s 100m" },
+    { price: 10, athlete: "Donavan BRAZIER", event: "Men’s 800m" },
+    { price: 10, athlete: "Josh HOEY", event: "Men’s 800m" },
+    { price: 10, athlete: "Kurtis MARSCHALL", event: "Men’s Pole Vault" },
+    { price: 10, athlete: "Nico YOUNG", event: "Men’s 5000m" },
+    { price: 10, athlete: "Ruiting WU", event: "Men’s Triple Jump" },
+    { price: 10, athlete: "Neeraj CHOPRA", event: "Men’s Javelin Throw" },
+  
+    // 💰 8
+    { price: 8, athlete: "T'Mars MCCALLUM", event: "Men’s 100m" },
+    { price: 8, athlete: "Courtney LINDSEY", event: "Men’s 200m" },
+    { price: 8, athlete: "Cole HOCKER", event: "Men’s 1500m" },
+  
+    // 💰 6
+    { price: 6, athlete: "Trayvon BROMELL", event: "Men’s 100m" },
+    { price: 6, athlete: "Abdul-Rasheed SAMINU", event: "Men’s 100m" },
+    { price: 6, athlete: "Ackeem BLAKE", event: "Men’s 100m" },
+    { price: 6, athlete: "Robert GREGORY", event: "Men’s 200m" },
+    { price: 6, athlete: "Tapiwanashe MAKARAWU", event: "Men’s 200m" },
+    { price: 6, athlete: "Cooper LUTKENHAUS", event: "Men’s 800m" },
+    { price: 6, athlete: "Bryce HOPPEL", event: "Men’s 800m" },
+    { price: 6, athlete: "Yuta SAKIYAMA", event: "Men’s Javelin Throw" },
+    { price: 6, athlete: "Rumesh Tharanga PATHIRAGE", event: "Men’s Javelin Throw" },
+    { price: 6, athlete: "Max HEß", event: "Men’s Triple Jump" },
+    { price: 6, athlete: "Jordan SCOTT", event: "Men’s Triple Jump" },
+    { price: 6, athlete: "Pedro PICHARDO", event: "Men’s Triple Jump" },
+    { price: 6, athlete: "Menno VLOON", event: "Men’s Pole Vault" },
+  
+    // 💰 4
+    { price: 4, athlete: "Zharnel HUGHES", event: "Men’s 100m" },
+    { price: 4, athlete: "Kayinsola AJAYI", event: "Men’s 100m" },
+    { price: 4, athlete: "Erik CARDOSO", event: "Men’s 100m" },
+    { price: 4, athlete: "Bayanda WALAZA", event: "Men’s 100m" },
+    { price: 4, athlete: "Jerome BLAKE", event: "Men’s 100m" },
+    { price: 4, athlete: "Tshepiso MASALELA", event: "Men’s 800m" },
+    { price: 4, athlete: "Gabriel TUAL", event: "Men’s 800m" },
+    { price: 4, athlete: "Mohamed ATTAOUI", event: "Men’s 800m" },
+    { price: 4, athlete: "Slimane MOULA", event: "Men’s 800m" },
+    { price: 4, athlete: "Handal ROBAN", event: "Men’s 800m" },
+    { price: 4, athlete: "Mark ENGLISH", event: "Men’s 800m" },
+    { price: 4, athlete: "Reynold CHERUIYOT", event: "Men’s 1500m" },
+    { price: 4, athlete: "Jonah KOECH", event: "Men’s 1500m" },
+    { price: 4, athlete: "Ethan STRAND", event: "Men’s 1500m" },
+    { price: 4, athlete: "Narve Gilje NORDÅS", event: "Men’s 1500m" },
+    { price: 4, athlete: "Håkon MOE BERG", event: "Men’s 1500m" },
+    { price: 4, athlete: "Cole HOCKER", event: "Men’s 1500m" },
+    { price: 4, athlete: "Birhanu BALEW", event: "Men’s 5000m" },
+    { price: 4, athlete: "Dominic Lokinyomo LOBALU", event: "Men’s 5000m" },
+    { price: 4, athlete: "Jacob KROP", event: "Men’s 5000m" },
+    { price: 4, athlete: "Jimmy GRESSIER", event: "Men’s 5000m" },
+    { price: 4, athlete: "Mohamed ABDILAAHI", event: "Men’s 5000m" },
+    { price: 4, athlete: "Sasha ZHOYA", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Jason JOSEPH", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Orlando BENNETT", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Grant HOLLOWAY", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Enrique LLOPIS", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Demario PRINCE", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Enzo DIESSL", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Wilhem BELOCIAN", event: "Men’s 110m Hurdles" },
+    { price: 4, athlete: "Owe FISCHER-BREIHOLZ", event: "Men’s 400m Hurdles" },
+    { price: 4, athlete: "Roshawn CLARKE", event: "Men’s 400m Hurdles" },
+    { price: 4, athlete: "Ismail Doudai ABAKAR", event: "Men’s 400m Hurdles" },
+    { price: 4, athlete: "Matheus LIMA", event: "Men’s 400m Hurdles" },
+    { price: 4, athlete: "Emil AGYEKUM", event: "Men’s 400m Hurdles" },
+    { price: 4, athlete: "Matt LUDWIG", event: "Men’s Pole Vault" },
+    { price: 4, athlete: "Ethan CORMONT", event: "Men’s Pole Vault" },
+    { price: 4, athlete: "Valters KREIŠS", event: "Men’s Pole Vault" },
+    { price: 4, athlete: "Anderson PETERS", event: "Men’s Javelin Throw" },
+    { price: 4, athlete: "Sachin YADAV", event: "Men’s Javelin Throw" },
+    { price: 4, athlete: "Roderick Genki DEAN", event: "Men’s Javelin Throw" },
+    { price: 4, athlete: "Marcin KRUKOWSKI", event: "Men’s Javelin Throw" },
+    { price: 4, athlete: "Jordan A. DÍAZ FORTUN", event: "Men’s Triple Jump" },
+    { price: 4, athlete: "Abdulla Aboobacker NARANGOLINTEVIDA", event: "Men’s Triple Jump" },
+    { price: 4, athlete: "Kaiwan CULMER", event: "Men’s Triple Jump" },
+    { price: 4, athlete: "Russell ROBINSON", event: "Men’s Triple Jump" },
+    { price: 4, athlete: "Andrea DALLAVALLE", event: "Men’s Triple Jump" },
+    { price: 4, athlete: "Hugues Fabrice ZANGO", event: "Men’s Triple Jump" }
+  ];
+  
+  document.addEventListener('DOMContentLoaded', function() {
     const userData = getLoginCookie();
     if (userData) {
-        // Mostrar botón de usuario
         document.getElementById("userButtonText").textContent = userData.user_name;
         document.getElementById("userButton").style.display = "flex";
         document.getElementById("loginBlock").style.display = "none";
     } else {
-        // Mostrar login (por defecto ya está visible, pero por si acaso)
         document.getElementById("userButton").style.display = "none";
         document.getElementById("loginBlock").style.display = "flex";
     }
 
-    // Insert the first competition name from the constant data into the header competition element.
     if (typeof data !== 'undefined' && data.competition_groups && data.competition_groups.length > 0) {
         document.querySelector('.header__competition').textContent = data.competition_groups[0].group_name;
     }
         
-    // Listener for the tick icon: validation on click
     document.querySelectorAll('.header__login-tick').forEach(function(tick) {
         tick.addEventListener('click', function(e) {
             validatePassword(e);
         });
     });
 
-    // Listener for the input: validation when pressing "Enter" (Return key)
     document.querySelectorAll('.header__login-input').forEach(function(input) {
         input.addEventListener('keydown', function(e) {
             if (e.key === "Enter") {
@@ -241,10 +341,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Listener for the X icon: clear the input field value
     document.querySelectorAll('.header__login-cross').forEach(function(cross) {
         cross.addEventListener('click', function(e) {
-            // Prevent propagation to avoid triggering other events
             e.stopPropagation();
             let passwordBox = this.closest('.header__login-password-box');
             let inputField = passwordBox.querySelector('.header__login-input');
@@ -252,7 +350,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Listener for add new active tab and remove the of the others.
     var tabsLinks = document.querySelectorAll('.tabs__link');
     tabsLinks.forEach(function(link) {
         link.addEventListener('click', function(e) {
@@ -328,18 +425,42 @@ function logoutUser() {
 }
 
 function toggleLoginDropdown() {
-    var dropdown = document.getElementById("loginDropdown");
-    var loginBlock = document.getElementById("loginBlock"); // Contenedor del login
+    const dropdown = document.getElementById("loginDropdown");
+    const loginBlock = document.getElementById("loginBlock");
 
+    // Cerrar si ya está abierto
     if (dropdown.style.display === "block") {
         dropdown.style.display = "none";
         loginBlock.classList.remove("dropdown-open");
-    } else {
-        dropdown.style.display = "block";
-        loginBlock.classList.add("dropdown-open");
-        closeAllPasswordBoxes();
+        document.querySelector('.header').appendChild(dropdown);
+        return;
     }
+
+    loginBlock.classList.add("dropdown-open");
+    dropdown.style.display = "block";
+    closeAllPasswordBoxes();
+
+    // Calculamos posición
+    const rect = loginBlock.getBoundingClientRect();
+    const dropdownWidth = dropdown.offsetWidth;
+    const viewportWidth = window.innerWidth;
+
+    let left = rect.left + window.scrollX;
+
+    // Ajuste para que no se salga a la derecha
+    if (left + dropdownWidth > viewportWidth - 8) { // 8px de margen
+        left = viewportWidth - dropdownWidth - 8;
+    }
+
+    dropdown.style.position = "absolute";
+    const offset = 12; // margen extra debajo de la cabecera
+    dropdown.style.top = `${rect.bottom + window.scrollY + offset}px`;
+    dropdown.style.left = `${left}px`;
+
+    // Lo movemos al body para que no se recorte
+    document.body.appendChild(dropdown);
 }
+
 
 // Close all password boxes instantly (without transition)
 function closeAllPasswordBoxes() {
@@ -407,6 +528,13 @@ function validatePassword(e) {
     
         // 💾 Set the login cookie
         setLoginCookie(userRecord);
+
+        // 📥 Load fat_last_team if exists
+        populateMyTeam();
+        loadTeamFromCookie("fat_last_team", false);
+        updateTotal(myTeamFieldset);
+        updateTotal(benchFieldset);    
+
     } else {
         triggerShake(passwordBox);
     }
@@ -466,10 +594,458 @@ function setActiveTab(tabName) {
 }
 
 function loadMyTeamTab() {
+    // Get main container
+
     var container = document.getElementById("tabContent");
     setActiveTab('myteam');
     container.innerHTML = "";
-    container.appendChild(createUnderConstructionSVG("My Team"));
+
+    // -------------------------
+    // Toggle container
+    // -------------------------
+    var toggleContainer = document.createElement("div");
+    toggleContainer.classList.add("myteam__toggle");
+
+    // Left toggle button (Main Team)
+    var mainTeamBtn = document.createElement("button");
+    mainTeamBtn.classList.add("myteam__toggle-btn-left", "active");
+    mainTeamBtn.textContent = "Main Team";
+
+    // Right toggle button (Bench)
+    var benchBtn = document.createElement("button");
+    benchBtn.classList.add("myteam__toggle-btn-right");
+    benchBtn.textContent = "Bench";
+
+    toggleContainer.appendChild(mainTeamBtn);
+    toggleContainer.appendChild(benchBtn);
+    container.appendChild(toggleContainer);
+
+    // -------------------------
+    // Main fieldset container
+    // -------------------------
+    var myTeamFieldset = document.createElement("fieldset");
+    myTeamFieldset.classList.add("myteam");
+
+    var legend = document.createElement("legend");
+    legend.classList.add("myteam__legend");
+    legend.textContent = "Main Team";
+    myTeamFieldset.appendChild(legend);
+
+    // Total row
+    var totalContainer = document.createElement("div");
+    totalContainer.classList.add("myteam__total");
+
+    var totalLabel = document.createElement("span");
+    totalLabel.classList.add("myteam__total-label");
+    totalLabel.textContent = "Total:";
+
+    var totalPrice = document.createElement("span");
+    totalPrice.classList.add("myteam__total-price");
+    totalPrice.textContent = "0";
+
+    totalContainer.appendChild(totalLabel);
+    totalContainer.appendChild(totalPrice);
+    myTeamFieldset.appendChild(totalContainer);
+
+    var selectorsContainer = document.createElement("div");
+    selectorsContainer.classList.add("myteam__selectors");
+
+    for (let i = 0; i < 16; i++) {
+        let select = document.createElement("select");
+        select.classList.add("myteam__select");
+        select.addEventListener("change", () => handleSelectChange(myTeamFieldset));
+        selectorsContainer.appendChild(select);
+    }
+
+    myTeamFieldset.appendChild(selectorsContainer);
+    container.appendChild(myTeamFieldset);
+
+    // -------------------------
+    // Bench fieldset (hidden initially)
+    // -------------------------
+    var benchFieldset = document.createElement("fieldset");
+    benchFieldset.classList.add("myteam");
+    benchFieldset.style.display = "none";
+
+    var benchLegend = document.createElement("legend");
+    benchLegend.classList.add("myteam__legend");
+    benchLegend.textContent = "Bench";
+    benchFieldset.appendChild(benchLegend);
+
+    var benchTotal = document.createElement("div");
+    benchTotal.classList.add("myteam__total");
+
+    var benchTotalLabel = document.createElement("span");
+    benchTotalLabel.classList.add("myteam__total-label");
+    benchTotalLabel.textContent = "Total:";
+
+    var benchTotalPrice = document.createElement("span");
+    benchTotalPrice.classList.add("myteam__total-price");
+    benchTotalPrice.textContent = "0";
+
+    benchTotal.appendChild(benchTotalLabel);
+    benchTotal.appendChild(benchTotalPrice);
+
+    benchFieldset.appendChild(benchTotal);
+
+    var benchSelectorsContainer = document.createElement("div");
+    benchSelectorsContainer.classList.add("myteam__selectors");
+
+    for (let i = 0; i < 6; i++) {  
+        let select = document.createElement("select");
+        select.classList.add("myteam__select");
+        select.addEventListener("change", () => handleSelectChange(benchFieldset));
+        benchSelectorsContainer.appendChild(select);
+    }
+
+    benchFieldset.appendChild(benchSelectorsContainer);
+    container.appendChild(benchFieldset);
+
+    // -------------------------
+    // Toggle behavior
+    // -------------------------
+    mainTeamBtn.addEventListener("click", function() {
+        mainTeamBtn.classList.add("active");
+        benchBtn.classList.remove("active");
+        myTeamFieldset.style.display = "flex";
+        benchFieldset.style.display = "none";
+        updateTotal(myTeamFieldset);
+    });
+
+    benchBtn.addEventListener("click", function() {
+        benchBtn.classList.add("active");
+        mainTeamBtn.classList.remove("active");
+        myTeamFieldset.style.display = "none";
+        benchFieldset.style.display = "flex";
+        updateTotal(benchFieldset);
+    });
+
+    // -------------------------
+    // Populate selects
+    // -------------------------
+    populateMyTeam();
+
+    updateTotal(myTeamFieldset);
+    updateTotal(benchFieldset);
+
+    // -------------------------
+    // If logged in, load last team
+    // -------------------------
+    if (isLoggedIn()) {
+        loadTeamFromCookie("fat_last_team", false);
+    }
+
+    // -------------------------
+    // Floating action buttons
+    // -------------------------
+    var actionsContainer = document.createElement("div");
+    actionsContainer.classList.add("myteam__actions");
+
+    const actions = [
+        { id: 'loadBtn', text: '📥', title: 'Load' },
+        { id: 'saveBtn', text: '💾', title: 'Save' },
+        { id: 'sendBtn', text: '✉️', title: 'Send' }
+    ];
+
+    actions.forEach(action => {
+        let btn = document.createElement("button");
+        btn.id = action.id;
+        btn.classList.add("myteam__action-btn");
+        btn.textContent = action.text;
+        btn.title = action.title;
+        actionsContainer.appendChild(btn);
+    });
+
+    document.body.appendChild(actionsContainer);
+    attachActionButtonGuards();
+}
+
+function isLoggedIn() {
+    return !!getLoginCookie();
+}
+
+function handleSelectChange(fieldset) {
+    if (!checkLogin())
+        return;
+
+    updateTotal(fieldset);
+    saveTeamToCookie("fat_last_team", false);
+}
+
+function attachActionButtonGuards() {
+    const loadBtn = document.getElementById("loadBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const sendBtn = document.getElementById("sendBtn");
+
+    // Load → login only
+    loadBtn.addEventListener("click", function (e) {
+        if (!checkLogin()) {
+            e.preventDefault();
+            return false;
+        }
+        loadTeamFromCookie("fat_saved_team", true);
+    });
+    
+    // Save → login only
+    saveBtn.addEventListener("click", function (e) {
+        if (!checkLogin()) {
+            e.preventDefault();
+            return false;
+        }
+        saveTeamToCookie();
+    });
+
+    // Send → login + validation
+    sendBtn.addEventListener("click", function (e) {
+        if (!checkLogin()) {
+            e.preventDefault();
+            return false;
+        }
+        if (!validateTeam()) {
+            e.preventDefault();
+            return false;
+        }
+        alert("Team sent successfully!");
+        // Aquí tu lógica de envío real
+    });
+}
+
+function checkLogin() {
+    const user = getLoginCookie();
+    if (!user) {
+        alert("You must be logged in to perform this action.");
+        return false;
+    }
+    return true;
+}
+
+// -------------------------
+// Helpers
+// -------------------------
+function updateTotal(fieldset) {
+    let total = 0;
+    const selects = fieldset.querySelectorAll(".myteam__select");
+
+    selects.forEach(select => {
+        if (select.value) {
+            let pricePart = select.options[select.selectedIndex].text.split("|")[0].trim();
+            let price = parseInt(pricePart, 10) || 0;
+            total += price;
+        }
+    });
+
+    const priceElement = fieldset.querySelector(".myteam__total-price");
+    if (priceElement) {
+        priceElement.textContent = total;
+    }
+}
+
+function populateMyTeam() {
+    const selects = document.querySelectorAll(".myteam__select");
+
+    if (!isLoggedIn()) {
+        selects.forEach(select => {
+            select.innerHTML = "";
+
+            const loginOption = document.createElement("option");
+            loginOption.value = "";
+            loginOption.textContent = "Login required";
+            select.appendChild(loginOption);
+        });
+        return;
+    }
+
+    const sortedAthletes = [...athletes].sort((a, b) => b.price - a.price);
+
+    selects.forEach(select => {
+        select.innerHTML = "";
+
+        // Primera opción vacía
+        const emptyOption = document.createElement("option");
+        emptyOption.value = "";
+        emptyOption.textContent = "Select an athlete";
+        select.appendChild(emptyOption);
+
+        let currentPrice = null;
+        let currentOptgroup = null;
+
+        sortedAthletes.forEach(a => {
+            if (a.price !== currentPrice) {
+                currentPrice = a.price;
+                currentOptgroup = document.createElement("optgroup");
+                currentOptgroup.label = `💰 ${currentPrice}`;
+                select.appendChild(currentOptgroup);
+            }
+
+            const option = document.createElement("option");
+            option.value = a.athlete;
+            option.textContent = `${a.price} | ${a.athlete} | ${a.event}`;
+            currentOptgroup.appendChild(option);
+        });
+    });
+}
+
+function validateTeam() {
+    const fieldsets = document.querySelectorAll("#tabContent fieldset.myteam");
+    const mainTeamSelects = fieldsets[0].querySelectorAll(".myteam__select");
+    const benchSelects = fieldsets[1].querySelectorAll(".myteam__select");
+
+    let athletesSet = new Set();
+
+    // ---------- MAIN TEAM ----------
+    let mainTotal = 0;
+    let mainEventsCount = {};
+
+    for (let select of mainTeamSelects) {
+        if (!select.value) {
+            alert("All Main Team athletes must be filled.");
+            return false;
+        }
+
+        const parts = select.options[select.selectedIndex].textContent.split("|").map(s => s.trim());
+        const price = parseInt(parts[0], 10) || 0;
+        const athlete = parts[1];
+        const event = parts[2];
+
+        mainTotal += price;
+
+        // Máximum 2 athletes per event
+        mainEventsCount[event] = (mainEventsCount[event] || 0) + 1;
+        if (mainEventsCount[event] > 2) {
+            alert(`No more than 2 athletes allowed for event "${event}" in Main Team.`);
+            return false;
+        }
+
+        if (athletesSet.has(athlete)) {
+            alert(`Athlete "${athlete}" is duplicated in Main Team / Bench.`);
+            return false;
+        }
+
+        athletesSet.add(athlete);
+    }
+
+    if (mainTotal > 200) {
+        alert("Main Team total price cannot exceed 200.");
+        return false;
+    }
+
+    // ---------- BENCH ----------
+    let benchTotal = 0;
+
+    for (let select of benchSelects) {
+        if (!select.value) {
+            alert("All Bench athletes must be filled.");
+            return false;
+        }
+
+        const parts = select.options[select.selectedIndex].textContent.split("|").map(s => s.trim());
+        const price = parseInt(parts[0], 10) || 0;
+        const athlete = parts[1];
+
+        benchTotal += price;
+
+        if (athletesSet.has(athlete)) {
+            alert(`Athlete "${athlete}" is duplicated in Main Team / Bench.`);
+            return false;
+        }
+
+        athletesSet.add(athlete);
+    }
+
+    if (benchTotal > 70) {
+        alert("Bench total price cannot exceed 70.");
+        return false;
+    }
+
+    return true;
+}
+
+function loadTeamFromCookie(cookieName = "fat_saved_team", showAlerts = true) {
+    const name = cookieName + "=";
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const cookies = decodedCookie.split(';');
+    let teamCookie = null;
+
+    for (let c of cookies) {
+        c = c.trim();
+        if (c.indexOf(name) === 0) {
+            try {
+                teamCookie = JSON.parse(c.substring(name.length));
+            } catch (e) {
+                alert("Error reading saved team.");
+                return;
+            }
+        }
+    }
+
+    if (!teamCookie) return; // Si no hay cookie, no hacemos nada
+
+    // Selects del fieldset My Team
+    const fieldsets = document.querySelectorAll("#tabContent fieldset.myteam");
+    if (fieldsets.length < 2) return; // Por si acaso
+    const mainTeamSelects = fieldsets[0].querySelectorAll(".myteam__select");
+    const benchSelects = fieldsets[1].querySelectorAll(".myteam__select");
+
+    function applyTeamData(selects, data) {
+        selects.forEach((select, idx) => {
+            const entry = data[idx];
+            if (!entry || !entry.athlete) {
+                select.value = "";
+                return;
+            }
+            for (let opt of select.options) {
+                const optParts = opt.textContent.split("|").map(s => s.trim().toLowerCase());
+                const athleteName = entry.athlete.trim().toLowerCase();
+                const eventName = entry.event.trim().toLowerCase();
+                if (optParts[1] === athleteName && optParts[2] === eventName) {
+                    select.value = opt.value;
+                    break;
+                }
+            }
+        });
+    }
+
+    applyTeamData(mainTeamSelects, teamCookie.mainTeam || []);
+    applyTeamData(benchSelects, teamCookie.bench || []);
+
+    fieldsets.forEach(fs => updateTotal(fs));
+    if (showAlerts) {
+        alert("Team loaded successfully!");
+    }
+}
+
+function saveTeamToCookie(cookieName = "fat_saved_team", showAlert = true) {
+    const fieldsets = document.querySelectorAll("#tabContent fieldset.myteam");
+    if (fieldsets.length < 2)
+        return;
+
+    const mainTeamSelects = fieldsets[0].querySelectorAll(".myteam__select");
+    const benchSelects = fieldsets[1].querySelectorAll(".myteam__select");
+
+    function extractTeamData(selects) {
+        let team = [];
+        for (let select of selects) {
+            const selectedOption = select.options[select.selectedIndex];
+            if (!selectedOption || selectedOption.value === "") continue;
+            const parts = selectedOption.textContent.split("|").map(s => s.trim());
+            team.push({
+                price: parseInt(parts[0], 10) || 0,
+                athlete: parts[1],
+                event: parts[2]
+            });
+        }
+        return team;
+    }
+
+    const teamData = {
+        mainTeam: extractTeamData(mainTeamSelects),
+        bench: extractTeamData(benchSelects)
+    };
+
+    document.cookie = cookieName + "=" + encodeURIComponent(JSON.stringify(teamData)) + "; path=/; max-age=" + (60*60*24*7); // 7 días
+
+    if (showAlert)
+        alert("Team saved successfully in cookie!");
 }
 
 function loadAthletesTab() {
