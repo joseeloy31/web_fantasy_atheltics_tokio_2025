@@ -1114,7 +1114,7 @@ function attachActionButtonGuards() {
 }
 
 function sendTeamByEmail() {
-    // Get fat_user from cookie
+    // 🔹 Get user name from cookie
     const name = "fat_user=";
     const decodedCookie = decodeURIComponent(document.cookie);
     const cookies = decodedCookie.split(';');
@@ -1123,31 +1123,26 @@ function sendTeamByEmail() {
     for (let c of cookies) {
         c = c.trim();
         if (c.indexOf(name) === 0) {
-            try {
-                fat_user = JSON.parse(c.substring(name.length)).user_name;
-            } catch (e) {
-                alert("Error reading user_name from fat_user cookie.");
-                return;
-            }
+            let userData = JSON.parse(c.substring(name.length));
+            fat_user = userData.user_name;
         }
     }
 
     if (!fat_user) {
-        alert("No user found in fat_user cookie.");
+        alert("No user info found in cookie (fat_user).");
         return;
     }
 
-    // Read fat_saved_team
+    // 🔹 Get team from cookie
     let teamCookie = null;
-    cookies.forEach(cookie => {
-        let [cookieName, value] = cookie.trim().split("=");
-        if (cookieName === "fat_saved_team") {
-            teamCookie = decodeURIComponent(value);
-        }
+    const teamName = "fat_saved_team=";
+    cookies.forEach(c => {
+        c = c.trim();
+        if (c.indexOf(teamName) === 0) teamCookie = c.substring(teamName.length);
     });
 
     if (!teamCookie) {
-        alert("No team data found in fat_saved_team cookie.");
+        alert("No team data found in cookie (fat_saved_team).");
         return;
     }
 
@@ -1159,27 +1154,25 @@ function sendTeamByEmail() {
         return;
     }
 
-    // Build CSV
+    // 🔹 Build CSV
     let csvContent = "My Team;\n";
-    if (fat_last_team.mainTeam) {
-        fat_last_team.mainTeam.forEach(row => {
+    if (fat_last_team.team) {
+        fat_last_team.team.forEach(row => {
             csvContent += `${row.price} | ${row.athlete} | ${row.event};\n`;
         });
     }
 
-    csvContent += "Bench;\n";
+    csvContent += "\nBench;\n";
     if (fat_last_team.bench) {
         fat_last_team.bench.forEach(row => {
             csvContent += `${row.price} | ${row.athlete} | ${row.event};\n`;
         });
     }
 
-    console.log(csvContent);
-
     let safeUser = fat_user.replace(/\s+/g, "_");
     let fileName = `team_tokio_2025_${safeUser}.csv`;
 
-    // Download CSV
+    // 🔹 Download CSV
     let blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     let url = URL.createObjectURL(blob);
     let link = document.createElement("a");
@@ -1189,16 +1182,39 @@ function sendTeamByEmail() {
     link.click();
     document.body.removeChild(link);
 
-    // Copy CSV to clipboard
+    // 🔹 Copy to clipboard
     navigator.clipboard.writeText(csvContent)
         .then(() => console.log("CSV copied to clipboard."))
         .catch(() => console.warn("Could not copy CSV."));
 
-    // Open Gmail window
-    let gmailWindow = openCenteredWindow();
-    if (gmailWindow) {
-        openGmailWithTeam(gmailWindow, fat_user, fileName);
+    // 🔹 Detect iOS
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+    if (isIOS) {
+        alert(`Hola ${fat_user},\n\nSe ha descargado el archivo CSV:\n${fileName}\n\n` +
+              `Por favor, abre Gmail en tu iOS y adjunta este archivo manualmente desde la carpeta de descargas.`);
+        return;
     }
+
+    // 🔹 Open Gmail for Android / desktop
+    let gmailWindow = window.open("", "_blank", "width=800,height=600");
+    if (!gmailWindow) {
+        alert("Could not open Gmail. Please disable popup blocker.");
+        return;
+    }
+
+    let recipient = "joseeloy@gmail.com";
+    let subject = `Equipo Tokio 2025 - ${fat_user}`;
+    let body = `Hola Eloy,\n\nAdjunto remito mi equipo.\n\nSaludos,\n${fat_user}\n\n` +
+               `⚠️ El archivo CSV se ha descargado automáticamente como:\n` +
+               `   ${fileName}\n\n` +
+               `📂 Lo encontrarás en la carpeta de descargas de tu dispositivo (PC, Android, o iOS).\n` +
+               `   - Windows: C:\\Users\\<tu_usuario>\\Downloads\n` +
+               `   - macOS: /Users/<tu_usuario>/Downloads\n` +
+               `   - Android/iOS: Carpeta "Descargas" o en la app Archivos.\n\n` +
+               `Por favor, adjunta ese archivo al correo.`;
+
+    gmailWindow.location.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function openCenteredWindow(width = 800, height = 600) {
