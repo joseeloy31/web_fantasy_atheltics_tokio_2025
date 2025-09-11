@@ -1109,9 +1109,131 @@ function attachActionButtonGuards() {
             e.preventDefault();
             return false;
         }
-        alert("Team sent successfully!");
-        // Aquí tu lógica de envío real
+        sendTeamByEmail();
     });
+}
+
+function sendTeamByEmail() {
+    // Get fat_user from cookie
+    const name = "fat_user=";
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const cookies = decodedCookie.split(';');
+    let fat_user = null;
+
+    for (let c of cookies) {
+        c = c.trim();
+        if (c.indexOf(name) === 0) {
+            try {
+                fat_user = JSON.parse(c.substring(name.length)).user_name;
+            } catch (e) {
+                alert("Error reading user_name from fat_user cookie.");
+                return;
+            }
+        }
+    }
+
+    if (!fat_user) {
+        alert("No user found in fat_user cookie.");
+        return;
+    }
+
+    // Read fat_saved_team
+    let teamCookie = null;
+    cookies.forEach(cookie => {
+        let [cookieName, value] = cookie.trim().split("=");
+        if (cookieName === "fat_saved_team") {
+            teamCookie = decodeURIComponent(value);
+        }
+    });
+
+    if (!teamCookie) {
+        alert("No team data found in fat_saved_team cookie.");
+        return;
+    }
+
+    let fat_last_team;
+    try {
+        fat_last_team = JSON.parse(teamCookie);
+    } catch (e) {
+        alert("Error parsing fat_saved_team JSON.");
+        return;
+    }
+
+    // Build CSV
+    let csvContent = "My Team;\n";
+    if (fat_last_team.mainTeam) {
+        fat_last_team.mainTeam.forEach(row => {
+            csvContent += `${row.price} | ${row.athlete} | ${row.event};\n`;
+        });
+    }
+
+    csvContent += "Bench;\n";
+    if (fat_last_team.bench) {
+        fat_last_team.bench.forEach(row => {
+            csvContent += `${row.price} | ${row.athlete} | ${row.event};\n`;
+        });
+    }
+
+    console.log(csvContent);
+
+    let safeUser = fat_user.replace(/\s+/g, "_");
+    let fileName = `team_tokio_2025_${safeUser}.csv`;
+
+    // Download CSV
+    let blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    let url = URL.createObjectURL(blob);
+    let link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // Copy CSV to clipboard
+    navigator.clipboard.writeText(csvContent)
+        .then(() => console.log("CSV copied to clipboard."))
+        .catch(() => console.warn("Could not copy CSV."));
+
+    // Open Gmail window
+    let gmailWindow = openCenteredWindow();
+    if (gmailWindow) {
+        openGmailWithTeam(gmailWindow, fat_user, fileName);
+    }
+}
+
+function openCenteredWindow(width = 800, height = 600) {
+    let left = (window.screen.width - width) / 2;
+    let top = (window.screen.height - height) / 2;
+
+    let newWindow = window.open(
+        "",
+        "_blank",
+        `width=${width},height=${height},left=${left},top=${top}`
+    );
+
+    if (!newWindow) {
+        alert("Could not open Gmail. Please disable popup blocker.");
+        return null;
+    }
+
+    newWindow.focus();
+    return newWindow;
+}
+
+function openGmailWithTeam(gmailWindow, fat_user, fileName) {
+    let recipient = "joseeloy@gmail.com";
+    let subject = `Equipo Tokio 2025 - ${fat_user}`;
+    let body = `Hola Eloy,\n\nAdjunto te envío el archivo con mi equipo.\n\nSaludos,\n${fat_user}\n\n` +
+               `⚠️ El archivo CSV se ha descargado automáticamente con el nombre:\n` +
+               `   ${fileName}\n\n` +
+               `📂 Lo encontrarás en la carpeta de descargas de tu dispositivo (PC, Android o iOS):\n` +
+               `   - Windows: C:\\Users\\<tu_usuario>\\Descargas\n` +
+               `   - macOS: /Users/<tu_usuario>/Downloads\n` +
+               `   - Android/iOS: Carpeta "Descargas" o en la app Archivos.\n\n` +
+               `Por favor, adjunta ese archivo al correo.`;
+
+    let gmailURL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    gmailWindow.location.href = gmailURL;
 }
 
 function checkLogin() {
@@ -1286,11 +1408,14 @@ function loadTeamFromCookie(cookieName = "fat_saved_team", showAlerts = true) {
         }
     }
 
-    if (!teamCookie) return; // Si no hay cookie, no hacemos nada
+    if (!teamCookie)
+        return; 
 
     // Selects del fieldset My Team
     const fieldsets = document.querySelectorAll("#tabContent fieldset.myteam");
-    if (fieldsets.length < 2) return; // Por si acaso
+    if (fieldsets.length < 2)
+        return;
+
     const mainTeamSelects = fieldsets[0].querySelectorAll(".myteam__select");
     const benchSelects = fieldsets[1].querySelectorAll(".myteam__select");
 
