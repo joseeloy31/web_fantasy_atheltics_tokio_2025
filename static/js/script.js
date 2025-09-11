@@ -1198,14 +1198,29 @@ function sendTeamByEmail() {
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
     if (isIOS) {
-        // 🔹 Open Gmail with CSV in body
-        const recipient = "joseeloy@gmail.com";
-        const subject = `Equipo Tokio 2025 - ${fat_user}`;
-        const body = `Hola Eloy,\n\nAdjunto remito mi equipo.\n\n${csvContent}\n\nSaludos,\n${fat_user}`;
+        // Prepare clipboard text with instructions and CSV for iOS
+        const clipboardText =
+    `Envía a: joseeloy@gmail.com
+    Asunto: Equipo Tokio 2025 - ${fat_user}
 
-        const gmailURL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.open(gmailURL, "_blank");
+    ${csvContent}
+
+    Saludos,
+    ${fat_user}`;
+
+        try {
+            navigator.clipboard.writeText(clipboardText);
+        } catch (e) {
+            console.warn("Could not copy CSV and instructions to clipboard.");
+        }
+
+        alert(`Hola ${fat_user},\n\n` +
+            `Abre tu aplicación de correo y pega el contenido que ya se ha copiado al portapapeles.`);
+        return;
     }
+
+    // Non-iOS: copy CSV only
+    navigator.clipboard.writeText(csvContent);
 
     // Open Gmail window
     let gmailWindow = openCenteredWindow();
