@@ -1203,6 +1203,9 @@ function sendTeamByEmail() {
     `Envía a: joseeloy@gmail.com
     Asunto: Equipo Tokio 2025 - ${fat_user}
 
+    Hola Eloy,
+
+    Aquí te     envío mi equipo
     ${csvContent}
 
     Saludos,
@@ -1219,10 +1222,7 @@ function sendTeamByEmail() {
         return;
     }
 
-    // Non-iOS: copy CSV only
-    navigator.clipboard.writeText(csvContent);
-
-    // Open Gmail window
+    // Non-iOS: open Gmail window
     let gmailWindow = openCenteredWindow();
     if (gmailWindow) {
         openGmailWithTeam(gmailWindow, fat_user, fileName);
